@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-cyber-black: #0a0a0a;
+  --color-cyber-dark: #121212;
+  --color-cyber-green: #00ff41;
+  --color-cyber-blue: #00f3ff;
+  --color-cyber-purple: #bc13fe;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-black text-gray-300 font-sans antialiased selection:bg-cyber-green/30 selection:text-cyber-green;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  
+  .cyber-button {
+    @apply relative px-6 py-2 font-mono text-sm uppercase tracking-widest transition-all duration-300 border border-cyber-green/50 text-cyber-green hover:bg-cyber-green/10 hover:shadow-[0_0_15px_rgba(0,255,65,0.3)];
+  }
+  
+  .neon-text-green {
+    @apply text-cyber-green drop-shadow-[0_0_8px_rgba(0,255,65,0.5)];
+  }
+  
+  .neon-text-blue {
+    @apply text-cyber-blue drop-shadow-[0_0_8px_rgba(0,243,255,0.5)];
+  }
+}
